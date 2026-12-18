@@ -3,26 +3,22 @@
 @import '@fontsource-variable/manrope';
 @import 'tailwindcss';
 
-/*
- * Design tokens taken from the Figma file (Assignment — Creators.app).
- * Use them as Tailwind utilities: text-ink, bg-surface, border-line, font-geist …
- */
 @theme {
   --font-geist: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-inter: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-manrope: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #353241; /* primary text */
-  --color-ink-strong: #18171d; /* headings, primary button */
-  --color-ink-deep: #17171c; /* input value / focus ring */
-  --color-muted: #5f5f69; /* secondary text */
-  --color-subtle: #6c6c77; /* hints, placeholders */
+  --color-ink: #353241;
+  --color-ink-strong: #18171d;
+  --color-ink-deep: #17171c;
+  --color-muted: #5f5f69;
+  --color-subtle: #6c6c77;
   --color-faint: #8a8a96;
-  --color-line: #e2e0e6; /* borders */
-  --color-line-soft: #f0eeeb; /* dividers */
-  --color-chip: #f1f0ec; /* email chip, chrome bar */
-  --color-canvas: #f5f6f9; /* sidebar */
-  --color-soft: #fafaf8; /* secondary buttons */
+  --color-line: #e2e0e6;
+  --color-line-soft: #f0eeeb;
+  --color-chip: #f1f0ec;
+  --color-canvas: #f5f6f9;
+  --color-soft: #fafaf8;
   --color-disabled: #e5e5e8;
   --color-disabled-ink: #a6a6ad;
   --color-danger: #db332e;
@@ -141,7 +137,6 @@
   animation: slide-in-top 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Zoom slider thumb in the crop dialog (Figma: 18px white knob, 1.5px #17171c ring). */
 .crop-range::-webkit-slider-runnable-track {
   height: 20px;
   background: transparent;

@@ -1,9 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
 
-/**
- * Calls `onDismiss` on a pointer-down outside `ref` or on Escape while `active`.
- * Used by the popovers and dropdowns on the availability page.
- */
 export function useDismiss(ref: RefObject<HTMLElement | null>, onDismiss: () => void, active = true) {
   const handler = useRef(onDismiss)
 

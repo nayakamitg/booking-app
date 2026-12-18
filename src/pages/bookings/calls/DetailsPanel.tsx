@@ -10,7 +10,6 @@ type Props =
   | { kind: 'request'; request: FanRequest; onClose: () => void; onDecline: () => void; onAccept: () => void }
   | { kind: 'upcoming'; call: UpcomingCall; onClose: () => void }
 
-/** Side panel opened from "View details" (Figma C23) — also reused for upcoming calls. */
 export function DetailsPanel(props: Props) {
   const subject = props.kind === 'request' ? props.request : props.call
   const kind = KIND_LABEL[subject.kind]
@@ -18,7 +17,6 @@ export function DetailsPanel(props: Props) {
   return (
     <SidePanel onClose={props.onClose} labelledBy="calls-panel-title">
       <div className="flex min-h-full flex-col gap-5 p-7 max-sm:p-5">
-        {/* Head */}
         <div className="flex items-start gap-[14px]">
           <LetterAvatar letter={subject.initial} size={52} fontSize={20} lineHeight={26} />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -49,7 +47,6 @@ export function DetailsPanel(props: Props) {
 
         <div className="h-px shrink-0 bg-line" />
 
-        {/* Details */}
         <div className="flex flex-col gap-[14px]">
           <DetailRow icon={<KindIcon kind={subject.kind} size={15} />} label="Call">
             {kind} call · {subject.minutes} min
@@ -78,7 +75,6 @@ export function DetailsPanel(props: Props) {
           </DetailRow>
         </div>
 
-        {/* Message */}
         {props.kind === 'request' ? (
           <div className="flex flex-col gap-[6px] rounded-[12px] bg-[#f5f6f9] px-4 py-[14px]">
             <p className="text-[12px] leading-4 font-semibold text-muted">Message from {props.request.first}</p>
@@ -88,7 +84,6 @@ export function DetailsPanel(props: Props) {
 
         <div className="min-h-0 flex-1" />
 
-        {/* Footer */}
         <div className="flex items-center gap-[10px] border-t border-line pt-4">
           <span className="min-w-0 flex-1 max-sm:hidden" />
           {props.kind === 'request' ? (

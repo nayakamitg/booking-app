@@ -10,11 +10,6 @@ const LENGTH = 6
 const RESEND_SECONDS = 30
 const DESIGN_CODE = '482916'
 
-/**
- * 3e — OTP Verification (ACC-004).
- * Figma states: empty, filled, incorrect code. Deep links: ?state=filled | error.
- * Demo rule: 000000 is rejected, any other 6-digit code verifies.
- */
 export default function VerifyCode() {
   const navigate = useNavigate()
   const flow = useAuthFlow()
@@ -89,6 +84,9 @@ export default function VerifyCode() {
       setError(true)
       return
     }
+    localStorage.setItem("userData", JSON.stringify({
+      phone:phone.trim(),
+    }))
     navigate('/onboarding/profile')
   }
 

@@ -35,11 +35,6 @@ type Props = {
   onJoin: (mode: 'lobby' | 'join') => void
 }
 
-/**
- * Figma "Right Column" (340 wide). Below 1280px it drops under the lists and its
- * cards flow into a responsive grid (2 columns on tablets, 1 on phones); the
- * "Next call" card is rendered above the lists instead (see CallsScreen).
- */
 export function RightColumn({ layout, phase, clockSec, nextCall, requestCount, upcomingCount, onJoin }: Props) {
   return (
     <aside
@@ -70,7 +65,6 @@ type NextProps = {
   className?: string
 }
 
-/** Dark "Next call" card (Figma "Next Call Card", 340 × 191). */
 export function NextCallCard({ call, phase, clockSec, onJoin, className = '' }: NextProps) {
   const live = phase === 'live'
   const meta = `Today · ${call.startTime} · ${KIND_LABEL[call.kind]} · ${call.minutes} min`
@@ -142,7 +136,6 @@ export function NextCallCard({ call, phase, clockSec, onJoin, className = '' }: 
   )
 }
 
-/** "Your AI agent spoke with 2 brands …" banner (Figma "AI Banner"). */
 function AiBanner({ className }: { className: string }) {
   return (
     <div className={`flex items-center gap-3 rounded-[12px] border border-line bg-white px-4 py-3 ${className}`}>
@@ -160,7 +153,6 @@ function AiBanner({ className }: { className: string }) {
 
 type StatCardsProps = { requestCount: number; upcomingCount: number; nextLabel: string }
 
-/** Needs-response / upcoming / earned cards (Figma "Stats", C23 & C32). */
 function StatCards({ requestCount, upcomingCount, nextLabel }: StatCardsProps) {
   return (
     <div className="flex flex-col gap-4 max-xl:col-span-full max-xl:grid max-xl:grid-cols-3 max-sm:grid-cols-2 max-sm:gap-3">
@@ -205,7 +197,6 @@ function SmallStat({ icon: IconCmp, label, value, sub }: { icon: Icon; label: st
 
 const LINK = 'creator.link/aisha'
 
-/** "Your booking link" card (Figma C36 "Booking Link Card"). */
 function BookingLinkCard() {
   const [copied, setCopied] = useState(false)
 

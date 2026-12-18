@@ -5,12 +5,8 @@ import { BackButton, EmailChip, StepCard, StepHeading } from '../../components/a
 import { PrimaryButton } from '../../components/ui/Button'
 import { FieldError, TextField } from '../../components/ui/TextField'
 import { EXISTING_EMAIL, useAuthFlow } from '../../lib/authFlow'
+import { PEOPLE } from '../../assets/people'
 
-/**
- * 3b — Continue with Email (Existing Account).
- * Figma states: default, filled, incorrect password. Deep links: ?state=filled | error.
- * Demo rule: any password of 8+ characters signs in; shorter ones are "incorrect".
- */
 export default function Password() {
   const navigate = useNavigate()
   const flow = useAuthFlow()
@@ -33,6 +29,12 @@ export default function Password() {
       ref.current?.focus()
       return
     }
+     localStorage.setItem("userData", JSON.stringify({
+      name: `Ananya Rao`,
+      photo: PEOPLE.ananya.src ,
+      email: "aanya@example.com",
+      isAuthenticated:true
+    }))
     navigate('/bookings')
   }
 

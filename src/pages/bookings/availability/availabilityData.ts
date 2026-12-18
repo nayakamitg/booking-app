@@ -1,8 +1,3 @@
-/**
- * Data model, demo data and pure helpers for the Availability & pricing page
- * (Figma C5, C25, C26, C26b, C27, C40, C40b, C41, C42).
- */
-
 export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
 
 /** A bookable block in minutes from midnight (end may be 1440 = midnight). */
@@ -27,7 +22,6 @@ export type Pricing = { video: number; voice: number }
 
 export type Editing = {
   day: DayKey
-  /** Index of the block being edited, or null for a new block. */
   index: number | null
   start: number
   end: number
@@ -39,8 +33,6 @@ export type Tab = 'availability' | 'pricing'
 export type ModalKind = 'unavailable' | 'leave' | 'tab' | null
 export type SaveStatus = 'idle' | 'saving' | 'saved'
 
-/* ------------------------------------------------------------------ time */
-
 export const STEP = 30
 export const DAY_END = 24 * 60
 
@@ -48,7 +40,6 @@ const hm = (h: number, m = 0) => h * 60 + m
 
 const period = (min: number) => (min % DAY_END < 12 * 60 ? 'AM' : 'PM')
 
-/** 1140 → "7:00 PM" (or "7:00" without the period). */
 export function formatTime(min: number, withPeriod = true) {
   const m = min % DAY_END
   const h24 = Math.floor(m / 60)
@@ -57,7 +48,6 @@ export function formatTime(min: number, withPeriod = true) {
   return withPeriod ? `${base} ${period(min)}` : base
 }
 
-/** Figma style: "10:00 AM – 1:00 PM", but "3:00 – 6:00 PM" when both share AM/PM. */
 export function formatRange(b: Block) {
   return period(b.start) === period(b.end)
     ? `${formatTime(b.start, false)} – ${formatTime(b.end)}`
@@ -66,20 +56,16 @@ export function formatRange(b: Block) {
 
 export const formatBlocks = (blocks: Block[]) => blocks.map(formatRange).join(', ')
 
-/** Every half hour of the day. */
 export const TIME_OPTIONS: number[] = Array.from({ length: DAY_END / STEP }, (_, i) => i * STEP)
 
-/** Is `t` inside (or touching) one of the other blocks? Used to grey out start times. */
 export const startInUse = (t: number, others: Block[]) => others.some((b) => t >= b.start && t <= b.end)
 
-/** Would [start, end] overlap or touch one of the other blocks? */
 export const rangeConflicts = (start: number, end: number, others: Block[]) =>
   others.some((b) => start <= b.end && end >= b.start)
 
 export const isValidRange = (start: number, end: number, others: Block[]) =>
   start < end && end <= DAY_END && !rangeConflicts(start, end, others)
 
-/** End time to pick after the start changes: keep the old one if still valid, else the nearest valid one. */
 export function fitEnd(start: number, prevEnd: number, others: Block[]) {
   if (isValidRange(start, prevEnd, others)) return prevEnd
   for (const len of [120, 60, 30]) {
@@ -88,7 +74,6 @@ export function fitEnd(start: number, prevEnd: number, others: Block[]) {
   return Math.min(start + STEP, DAY_END)
 }
 
-/** Suggested slot for "+ Add hours": an hour after the last block, two hours long (C25: 7:00 – 9:00 PM). */
 export function suggestSlot(blocks: Block[]): Block {
   const lastEnd = blocks.reduce((m, b) => Math.max(m, b.end), 0)
   const tries: number[] = []
@@ -107,8 +92,6 @@ export const sortBlocks = (blocks: Block[]) => [...blocks].sort((a, b) => a.star
 
 export const sameBlocks = (a: Block[], b: Block[]) =>
   a.length === b.length && a.every((x, i) => x.start === b[i].start && x.end === b[i].end)
-
-/* ------------------------------------------------------------------ demo data */
 
 const DAY_META: { key: DayKey; name: string; short: string }[] = [
   { key: 'mon', name: 'Monday', short: 'Mon' },
@@ -135,7 +118,6 @@ function makeDays(spec: HoursSpec): Day[] {
   })
 }
 
-/** C5 — the saved weekly hours. */
 const C5_HOURS: HoursSpec = {
   mon: [
     [10, 13],
@@ -155,7 +137,6 @@ const C5_HOURS: HoursSpec = {
   sun: null,
 }
 
-/** C26b — after copying Monday's hours to Tue–Fri. */
 const COPIED_HOURS: HoursSpec = {
   ...C5_HOURS,
   tue: C5_HOURS.mon,
@@ -164,7 +145,6 @@ const COPIED_HOURS: HoursSpec = {
   fri: C5_HOURS.mon,
 }
 
-/** C40 / C40b / C41 / C42 — the edits being saved (Wed shortened, Thu afternoon removed). */
 const EDITED_HOURS: HoursSpec = {
   ...C5_HOURS,
   wed: [[10, 14]],
@@ -193,15 +173,11 @@ export const sameSchedule = (a: Schedule, b: Schedule) => JSON.stringify(a) === 
 
 export const DEFAULT_PRICING: Pricing = { video: 1500, voice: 800 }
 
-/** Calls already booked — used by the "Add unavailable days" warning (C27). */
 export const BOOKED_CALLS = [
   { id: 'ananya', name: 'Ananya Rao', date: '2026-10-21', time: '6:00 PM', type: 'Voice' },
   { id: 'mamaearth', name: 'Mamaearth', date: '2026-10-22', time: '2:00 PM', type: 'Video' },
 ]
 
-/* ------------------------------------------------------------------ dates */
-
-/** The design's "today": October 1–11 are greyed out as past days in C27. */
 export const TODAY = '2026-10-12'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -237,13 +213,11 @@ const dateOf = (iso: string) => {
 export const daysBetween = (a: string, b: string) =>
   Math.round((dateOf(b).getTime() - dateOf(a).getTime()) / 86_400_000)
 
-/** "Tue, Oct 20" */
 export function formatShortDate(iso: string) {
   const dt = dateOf(iso)
   return `${WEEKDAY_SHORT[dt.getDay()]}, ${MONTHS[dt.getMonth()]} ${dt.getDate()}`
 }
 
-/** "Oct 15–18", "Oct 20", "Oct 30–Nov 2" */
 export function formatDateSpan(start: string, end: string) {
   const a = parseISO(start)
   const b = parseISO(end)
@@ -252,7 +226,6 @@ export function formatDateSpan(start: string, end: string) {
   return `${MONTHS[a.m]} ${a.d}–${MONTHS[b.m]} ${b.d}`
 }
 
-/** Parts for the override tile: { month: "OCT", days: "15–18" }. */
 export function overrideParts(o: Override) {
   const a = parseISO(o.start)
   const b = parseISO(o.end)
@@ -265,19 +238,16 @@ export function overrideParts(o: Override) {
 
 export const inRange = (iso: string, start: string, end: string) => iso >= start && iso <= end
 
-/* ------------------------------------------------------------------ deep links */
-
-/** `?state=<slug>` values, one per Figma frame (plain URL = C5). */
 export const STATE_SLUGS = [
-  'add-hours', // C25
-  'copy', // C26
-  'copy-again', // C26b
-  'unavailable', // C27
-  'saving', // C40
-  'saved', // C40b
-  'unsaved', // C41
-  'unsaved-tab', // C42
-  'pricing', // Pricing tab (not a Figma frame)
+  'add-hours',
+  'copy',
+  'copy-again',
+  'unavailable',
+  'saving',
+  'saved',
+  'unsaved',
+  'unsaved-tab',
+  'pricing',
 ] as const
 
 export type StateSlug = (typeof STATE_SLUGS)[number]
@@ -289,7 +259,6 @@ export type UnavailablePreset = { start: string | null; end: string | null; note
 export type InitialState = {
   schedule: Schedule
   baseline: Schedule
-  /** Frames that show "Save availability" enabled without a visible data change. */
   forceDirty: boolean
   chrome: ChromeMode
   tab: Tab
@@ -298,7 +267,6 @@ export type InitialState = {
   copyFrom: DayKey | null
   modal: ModalKind
   save: SaveStatus
-  /** Deep-linked save states stay put instead of auto-advancing. */
   frozen: boolean
   unavailablePreset: UnavailablePreset | null
 }

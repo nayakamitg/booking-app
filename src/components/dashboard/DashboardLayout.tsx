@@ -1,19 +1,13 @@
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { LiveCallLayer } from '../../pages/bookings/calls/LiveCallLayer'
 import { InitialAvatar } from '../ui/Avatar'
 import { Sidebar, type SidebarVariant } from './Sidebar'
 
-/**
- * Creator dashboard shell.
- *
- * ≥1024px: fixed-width sidebar + scrolling main column. In Figma the main column starts at
- * x=260 (it overlaps the 266px sidebar by 6px) with 40px side padding, so content begins at x=300.
- *
- * <1024px: the sidebar becomes a slide-in drawer opened from a sticky 56px top bar.
- */
 export function DashboardLayout({ children, sidebar }: { children: ReactNode; sidebar?: SidebarVariant }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [params] = useSearchParams()
 
   useEffect(() => {
     if (!menuOpen) return
@@ -73,6 +67,7 @@ export function DashboardLayout({ children, sidebar }: { children: ReactNode; si
       ) : null}
 
       <main className="relative min-w-0 flex-1 max-sm:pb-20 lg:-ml-[6px]">{children}</main>
+      {params.has('state') ? null : <LiveCallLayer />}
     </div>
   )
 }

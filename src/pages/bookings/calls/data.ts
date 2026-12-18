@@ -1,13 +1,11 @@
 import type { PersonKey } from '../../../assets/people'
 
-/** Every "Manage availability" style CTA lands on the availability tab of the editor. */
 export const AVAILABILITY_URL = '/bookings/availability?tab=availability'
 
 export type CallKind = 'video' | 'voice'
 
 export const KIND_LABEL: Record<CallKind, string> = { video: 'Video', voice: 'Voice' }
 
-/** A pending 1:1 call request from a fan (Figma "Request Card"). */
 export type FanRequest = {
   id: string
   name: string
@@ -27,15 +25,11 @@ export type FanRequest = {
   dayNum: number
   timeRange: string
   startTime: string
-  /** "1 other request for this time" hint. */
   conflict: boolean
-  /** Short version shown on the card. */
   message: string
-  /** Full message shown in the side panel. */
   longMessage: string
 }
 
-/** A confirmed call (Figma "Upcoming Row"). */
 export type UpcomingCall = {
   id: string
   name: string
@@ -150,28 +144,22 @@ export const UPCOMING: UpcomingCall[] = [
   },
 ]
 
-/** Today's call that drives the join window / live states. */
 export const LIVE_CALL_ID = 'kabir'
-export const LIVE_CALL_OPENS_AT = '3:50 PM'
-/** Brand-side numbers that are not part of the fan list. */
+export const LIVE_CALL_OPENS_AT = UPCOMING[0].startTime
 export const BRAND_REQUESTS = 2
 export const BRAND_CALLS_THIS_WEEK = 2
 
-/* ------------------------------------------------------------------ */
-/* Review deep links: /bookings?state=<slug>                           */
-/* ------------------------------------------------------------------ */
-
 export const SLUGS = [
-  'landing', // C1  3:3860
-  'intro', // C0  3:6382
-  'details', // C23 3:4092
-  'decline', // C36 3:4641
-  'declined', // C32 3:4414
-  'more-menu', // C49 3:4941
-  'join-window', // C48 3:5189
-  'call-started', // C50 3:5424
-  'notify-upcoming', // C51 3:5659
-  'notify-started', // C51b 3:5774
+  'landing',
+  'intro',
+  'details',
+  'decline',
+  'declined',
+  'more-menu',
+  'join-window',
+  'call-started',
+  'notify-upcoming',
+  'notify-started',
 ] as const
 
 export type Slug = (typeof SLUGS)[number]
@@ -181,36 +169,20 @@ export function parseSlug(value: string | null): Slug {
   return (SLUGS as readonly string[]).includes(value ?? '') ? (value as Slug) : 'landing'
 }
 
-/**
- * The Figma frames were drawn at different iterations of the page, so each
- * frame's chrome differs slightly. A layout captures those differences so
- * every deep link reproduces its own frame.
- */
+/** Figma frames come from different iterations, so each deep link gets its own layout variant. */
 export type Layout = {
-  /** Header "Schedule a brand call" button (C23, C36). */
   brandButton: boolean
-  /** Four "Total …" cards under the header (C1, C32, C48, C50). */
   statsStrip: boolean
-  /** Vertical gap of the Main frame. */
   mainGap: 'gap-8' | 'gap-6'
-  /** Row above the lists. */
   toggle: 'past14' | 'past13' | 'audience'
-  /** Vertical gap of the left column. */
   leftGap: 'gap-6' | 'gap-5'
-  /** "Avatars People" photos (C1) vs initial bubbles (everything else). */
   photoAvatars: boolean
   dateWidth: 54 | 56
-  /** Quoted message visible on request cards. */
   cardMessages: boolean
-  /** Check icon inside "Accept". */
   acceptIcon: boolean
-  /** Slot conflict hint style on request cards. */
   conflict: 'grey' | 'white' | 'none'
-  /** Needs-response / upcoming / earned cards on the right (C23, C32). */
   rightStats: boolean
-  /** "Your booking link" card on the right (C36). */
   linkCard: boolean
-  /** Floating booking link pill (C23). */
   floatingLink: boolean
 }
 
@@ -280,13 +252,8 @@ export const LAYOUTS: Record<CallsSlug, Layout> = {
   'notify-started': C1,
 }
 
-/* ------------------------------------------------------------------ */
-/* Simulated clock (seconds relative to the start of today's call)     */
-/* ------------------------------------------------------------------ */
-
 export type Phase = 'scheduled' | 'join-window' | 'live'
 
-/** The join window opens 10 minutes before the call. */
 export const JOIN_WINDOW_SEC = -10 * 60
 
 export function phaseOf(clockSec: number): Phase {
@@ -295,7 +262,6 @@ export function phaseOf(clockSec: number): Phase {
   return 'scheduled'
 }
 
-/** "2h 15m" / "8 min" until the call starts. */
 export function formatUntil(clockSec: number): string {
   const mins = Math.max(1, Math.ceil(-clockSec / 60))
   if (mins >= 60) {
@@ -306,7 +272,6 @@ export function formatUntil(clockSec: number): string {
   return `${mins} min`
 }
 
-/** "Started 2 min ago". */
 export function formatStarted(clockSec: number): string {
   const mins = Math.floor(clockSec / 60)
   return mins < 1 ? 'Started just now' : `Started ${mins} min ago`

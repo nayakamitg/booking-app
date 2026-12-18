@@ -4,7 +4,6 @@ import { BackButton, EmailChip, StepCard, StepHeading } from '../../components/a
 import { PrimaryButton } from '../../components/ui/Button'
 import { EXISTING_EMAIL, useAuthFlow } from '../../lib/authFlow'
 
-/** 3b-recovery-1 — Reset Password (Request), ACC-006. */
 export default function ResetPassword() {
   const navigate = useNavigate()
   const flow = useAuthFlow()

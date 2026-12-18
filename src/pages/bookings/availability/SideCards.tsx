@@ -13,7 +13,6 @@ import { useDismiss } from './useDismiss'
 const cardTitle = 'font-geist text-[15px] leading-5 font-semibold text-ink-strong'
 const cardText = 'font-geist text-[12px] leading-4 text-muted'
 
-/** Figma "Card / Unavailable days" (360 wide) with its "Override" rows. */
 export function UnavailableDaysCard({
   overrides,
   onRemove,
@@ -74,7 +73,6 @@ export function UnavailableDaysCard({
   )
 }
 
-/** Figma "Select" in a booking rule (bg #f5f6f9, radius 8) with a small menu. */
 function RuleSelect({
   label,
   value,
@@ -149,7 +147,6 @@ const RULES: { key: keyof Rules; label: string }[] = [
   { key: 'horizon', label: 'Book up to' },
 ]
 
-/** Figma "Card / Booking rules" (360 × 257). */
 export function BookingRulesCard({ rules, onChange }: { rules: Rules; onChange: (rules: Rules) => void }) {
   const isDefault = RULES.every((r) => rules[r.key] === DEFAULT_RULES[r.key])
   return (
@@ -184,7 +181,6 @@ export function BookingRulesCard({ rules, onChange }: { rules: Rules; onChange: 
   )
 }
 
-/** Figma "Card / Barter collaborations" (360 × 189) — only in C5. */
 export function BarterCard() {
   return (
     <section

@@ -27,15 +27,13 @@ const FONTS = [
   { name: 'Urbanist', family: "'Urbanist', sans-serif" },
 ]
 
-// Figma mock: 800px window, 791 × 719 site viewport (+9px scrollbar), site scaled by 791/1440.
-// Narrower screens keep the same proportions and derive the scale from the measured width.
+// Scale is derived from the measured width so narrow screens keep the Figma proportions.
 const VIEW_W = 791
 const VIEW_H = 719
 const CHROME_H = 44
 const TRACK_W = 9
 const THUMB_H = 51
 
-/** 3g — Your Website (Preview + Customize). */
 export default function Website() {
   const navigate = useNavigate()
   const flow = useAuthFlow()
@@ -51,8 +49,6 @@ export default function Website() {
         Preview and customize the look — you can always change this later.
       </p>
 
-      {/* ≥1280: preview + buttons on the left, 512px panel on the right (Figma).
-          Below: one 800px column — preview, customize panel, features, then the buttons. */}
       <div className="mx-auto mt-[42px] flex w-[1335px] max-w-[calc(100%-48px)] items-start gap-[23px] max-xl:w-[800px] max-xl:flex-col max-xl:items-stretch max-xl:gap-6 max-sm:mt-6 max-sm:max-w-[calc(100%-32px)]">
         <div className="flex min-w-0 flex-1 flex-col gap-[42px] max-xl:contents">
           <BrowserMock url={`creators.app/${flow.username || 'aanya'}`} accent={color} font={font} />
@@ -155,7 +151,6 @@ export default function Website() {
   )
 }
 
-/** Browser window mock (800 × 763 in Figma) with a scrollable, scaled preview of the creator site. */
 function BrowserMock({ url, accent, font }: { url: string; accent: string; font: string }) {
   const frame = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -172,7 +167,7 @@ function BrowserMock({ url, accent, font }: { url: string; accent: string; font:
     return () => ro.disconnect()
   }, [])
 
-  const scale = viewW / SITE_WIDTH // 0.549305 at 800px — same as the Figma mock
+  const scale = viewW / SITE_WIDTH
   const viewH = Math.round((viewW * VIEW_H) / VIEW_W)
   const thumbH = Math.min(THUMB_H, Math.round(viewH / 6))
 
@@ -214,7 +209,6 @@ function BrowserMock({ url, accent, font }: { url: string; accent: string; font:
           </div>
         </div>
 
-        {/* Sticky "Create your own website" badge: off-canvas in the Figma mock, so it only floats in once the visitor scrolls */}
         <div
           className={`pointer-events-none absolute right-[52px] bottom-4 origin-bottom-right transition-opacity duration-300 ${
             progress > 0.08 ? 'opacity-100' : 'opacity-0'
@@ -225,7 +219,6 @@ function BrowserMock({ url, accent, font }: { url: string; accent: string; font:
           <StickyBadge />
         </div>
 
-        {/* Custom scrollbar, as drawn in the mock */}
         <div className="absolute top-0 right-0 h-full w-[9px] rounded-[100px] bg-[#d9d9d9]" aria-hidden>
           <div
             className="absolute right-px w-[7px] rounded-[100px] bg-[#8a8a94]"

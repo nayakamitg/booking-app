@@ -7,7 +7,6 @@ import { KIND_LABEL, minutesUntil, type UpcomingCall } from './data'
 
 type ToastProps = { toast: ToastData; onUndo: () => void }
 
-/** Bottom-centre nudge (Figma C32 "Toast": #1a9e58, radius 12, 0 8 24 rgba(0,0,0,.25)). */
 export function Toast({ toast, onUndo }: ToastProps) {
   const success = toast.tone === 'success'
   return createPortal(
@@ -54,10 +53,6 @@ type NotificationProps = {
   onJoin: (mode: 'lobby' | 'join') => void
 }
 
-/**
- * Top-right call alert shown on any dashboard page
- * (Figma C51 / C51b "Call notification (top-right)", 360 wide).
- */
 export function CallNotification({ kind, call, clockSec, onClose, onRemind, onJoin }: NotificationProps) {
   const live = kind === 'started'
   const meta = `${call.name} · ${KIND_LABEL[call.kind]} · ${call.minutes} min`

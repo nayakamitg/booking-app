@@ -16,7 +16,6 @@ import { useDismiss } from './useDismiss'
 
 type Option = { value: number; disabled: boolean }
 
-/** Figma "Time list" dropdown (190 × 247) — C25. */
 function TimeList({
   label,
   value,
@@ -76,7 +75,6 @@ function TimeList({
   )
 }
 
-/** Figma "Select" inside the inline editor: 92 × 34 when open (1.5px #18171d), 92 × 33 when closed. */
 function TimeSelect({
   label,
   value,
@@ -119,10 +117,6 @@ function TimeSelect({
   )
 }
 
-/**
- * Figma "New block (editing)" (284 × 42): start select – end select, ✓ and ✕.
- * "State 1 — User adding time slot from the dropdown".
- */
 export function TimeBlockEditor({
   editing,
   others,
@@ -131,7 +125,6 @@ export function TimeBlockEditor({
   onCancel,
 }: {
   editing: Editing
-  /** The day's other blocks (the one being edited excluded). */
   others: Block[]
   onChange: (patch: Partial<Editing>) => void
   onConfirm: () => void

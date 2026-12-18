@@ -15,7 +15,6 @@ type SectionProps = Handlers & {
   selectedId: string | null
 }
 
-/** "NEEDS YOUR RESPONSE" block (Figma "Needs Response"). */
 export function RequestsSection({ requests, layout, selectedId, ...handlers }: SectionProps) {
   return (
     <section aria-labelledby="calls-needs-response" className="flex flex-col gap-3">
@@ -40,7 +39,6 @@ export function RequestsSection({ requests, layout, selectedId, ...handlers }: S
 
 type CardProps = Handlers & { request: FanRequest; layout: Layout; selected: boolean }
 
-/** Figma "Request Card": who + price, when/conflict/message, actions. */
 function RequestCard({ request: r, layout, selected, onView, onDecline, onAccept }: CardProps) {
   const showConflict = r.conflict && layout.conflict !== 'none'
   return (
@@ -50,7 +48,6 @@ function RequestCard({ request: r, layout, selected, onView, onDecline, onAccept
         selected ? 'border-2 border-ink-strong' : 'border border-line'
       }`}
     >
-      {/* Top */}
       <div className="flex items-start gap-[14px] max-sm:flex-wrap max-sm:gap-y-[10px]">
         <div className="flex min-w-0 flex-1 items-start gap-2 max-sm:basis-full">
           <ListAvatar photo={layout.photoAvatars} person={r.person} initial={r.initial} />
@@ -75,7 +72,6 @@ function RequestCard({ request: r, layout, selected, onView, onDecline, onAccept
         </div>
       </div>
 
-      {/* Meta */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-[6px]">
           <CalendarIcon size={14} color="#353241" className="shrink-0" aria-hidden />
@@ -98,7 +94,6 @@ function RequestCard({ request: r, layout, selected, onView, onDecline, onAccept
         {layout.cardMessages ? <p className="text-[13px] leading-[19px] text-muted">"{r.message}"</p> : null}
       </div>
 
-      {/* Actions */}
       <div className="flex items-center gap-[10px] max-sm:flex-wrap max-sm:gap-y-3">
         <button
           type="button"
@@ -133,7 +128,6 @@ function RequestCard({ request: r, layout, selected, onView, onDecline, onAccept
   )
 }
 
-/** Orange "Respond in 22h" chip. */
 export function RespondChip({ respondIn }: { respondIn: string }) {
   return (
     <span className="flex h-[22px] items-center gap-[6px] rounded-full bg-[#fff4e5] px-[10px] py-1">

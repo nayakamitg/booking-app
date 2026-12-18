@@ -1,6 +1,5 @@
 import { CheckIcon } from '@phosphor-icons/react'
 
-/** Figma "Toast" (382 × 41, #2e9260, centred, 32px from the bottom) — C40b. */
 export function SavedToast({ message }: { message: string }) {
   return (
     <div

@@ -41,7 +41,7 @@ screen is also responsive down to phones (tested at 375, 768, 1024 and 1440 px):
 | `/onboarding/website` | 3g Your website (live preview and customize) |
 | `/bookings` | Calls: requests, upcoming calls, details panel, decline, join states, notifications |
 | `/bookings/availability` | Availability and pricing editor: hours, copy, unavailable days, save, unsaved-changes guards |
-| `/screens` | Index of every Figma frame |
+
 
 Any design state can also be opened directly with a `?state=` parameter; `/screens` lists them all.
 

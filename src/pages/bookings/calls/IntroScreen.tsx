@@ -4,10 +4,6 @@ import { LetterAvatar } from './Bits'
 import { btn } from './classes'
 import { AVAILABILITY_URL } from './data'
 
-/**
- * First-time Bookings landing (Figma C0 alt "Hero + Get started").
- * The Main frame here starts at x=266 (not 260), hence the 46px left padding.
- */
 export function IntroScreen() {
   return (
     <div className="flex flex-col gap-5 pt-10 pr-10 pb-12 pl-[46px] max-xl:px-8 max-lg:px-6 max-lg:pt-6 max-sm:gap-4 max-sm:px-4 max-sm:pt-5">
@@ -16,7 +12,6 @@ export function IntroScreen() {
         <p className="text-[14px] leading-[18px] text-muted">Get booked for 1:1 calls by fans and brands.</p>
       </header>
 
-      {/* Intro Hero */}
       <section
         aria-labelledby="intro-title"
         className="flex h-[404px] items-center gap-10 overflow-hidden rounded-[24px] bg-ink-strong px-14 py-[52px] max-xl:h-auto max-lg:px-10 max-lg:py-10 max-sm:rounded-[20px] max-sm:px-6 max-sm:py-8"
@@ -50,7 +45,6 @@ export function IntroScreen() {
         <HeroVisual />
       </section>
 
-      {/* Get started */}
       <section aria-labelledby="intro-steps" className="flex flex-col rounded-[20px] border border-line">
         <div className="flex items-center gap-[10px] border-b border-line px-7 py-[18px] max-sm:flex-wrap max-sm:gap-y-2 max-sm:px-5 max-sm:py-4">
           <h2
@@ -106,7 +100,6 @@ function StepNumber({ n }: { n: number }) {
   )
 }
 
-/** Concentric rings + tilted "new request" preview + brand tag (Figma "Visual", 360 × 300). */
 function HeroVisual() {
   return (
     <div className="relative h-[300px] w-[360px] shrink-0 max-xl:hidden" aria-hidden>
@@ -114,7 +107,6 @@ function HeroVisual() {
       <span className="absolute top-0 left-20 size-[300px] rounded-full border-[1.5px] border-white/[0.09]" />
       <span className="absolute top-[60px] left-[140px] size-[180px] rounded-full border-[1.5px] border-white/[0.12]" />
 
-      {/* Figma rotation −3° (counter-clockwise positive) = 3° clockwise, around the top-left corner. */}
       <div className="absolute top-[70px] left-10 flex w-[260px] origin-top-left rotate-[3deg] flex-col gap-[10px] rounded-[14px] bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
         <div className="flex items-center gap-2">
           <LetterAvatar letter="P" size={24} fontSize={9} lineHeight={12} />

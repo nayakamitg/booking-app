@@ -12,11 +12,6 @@ type Props =
   | { status: 'ready'; src: string; onCancel: () => void; onSave: (dataUrl: string) => void }
   | { status: 'failed'; onCancel: () => void; onRetry: () => void }
 
-/**
- * 3f — "Crop your photo" (After Upload) and "Upload failed" dialog.
- * 440 wide, radius 20, shadow 0 12 40 rgba(0,0,0,.25), padding 32, gap 20, over a white 17% scrim.
- * The circular crop is dimmed outside with a giant spread shadow, exactly like the Figma ring.
- */
 export function CropPhotoModal(props: Props) {
   const { onCancel } = props
 
@@ -64,11 +59,9 @@ function Failed({ onCancel, onRetry }: { onCancel: () => void; onRetry: () => vo
 
 function Cropper({ src, onCancel, onSave }: { src: string; onCancel: () => void; onSave: (url: string) => void }) {
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null)
-  // Default zoom 1.5 puts the thumb where Figma draws it (~25% along the track).
   const [zoom, setZoom] = useState(1.5)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
-  // The preview is laid out at 376px and scaled down to fit narrow (phone) dialogs.
   const frameRef = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState(1)
   useLayoutEffect(() => {
@@ -115,7 +108,7 @@ function Cropper({ src, onCancel, onSave }: { src: string; onCancel: () => void;
       canvas.width = out
       canvas.height = out
       const ctx = canvas.getContext('2d')!
-      const scale = base * zoom // preview px per source px
+      const scale = base * zoom
       const sx = (w / 2 - offset.x - RING / 2) / scale
       const sy = (h / 2 - offset.y - RING / 2) / scale
       const size = RING / scale

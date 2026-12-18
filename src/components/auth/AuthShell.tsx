@@ -3,21 +3,11 @@ import landingShot from '../../assets/img/auth-bg.png'
 
 type Props = {
   children: ReactNode
-  /**
-   * `entry`  – first screen (3a): landing screenshot under white 80% + blur (Figma BB r4).
-   * `step`   – later steps: landing screenshot under white 50% + blur (Figma "Desktop - 2", BB r18.6).
-   * Figma background-blur radii render softer than CSS blur(), so the CSS values are tuned by eye.
-   */
   variant?: 'entry' | 'step'
-  /**
-   * Card top offset (px) in the 1440×960 Figma frame. Figma keeps the card at a fixed y across
-   * a screen's states (e.g. the error variant grows downwards), so we anchor it the same way and
-   * shift by half the extra viewport height on taller/shorter screens. Phones use a fixed 24px.
-   */
+  /** Card top in the 1440×960 frame; kept fixed across states so error messages grow the card downwards. */
   top: number
 }
 
-/** Full-screen blurred backdrop used by every login / onboarding screen. */
 export function AuthShell({ children, variant = 'step', top }: Props) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-white">

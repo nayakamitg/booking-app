@@ -3,12 +3,10 @@ import type { FormEvent, ReactNode } from 'react'
 
 const CARD = 'w-[560px] max-w-full rounded-[24px] border border-line bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)]'
 
-/** Bare Figma "Auth Card" (560 wide, radius 24) — used by 3a which has its own sections. */
 export function AuthCard({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`${CARD} animate-pop-in ${className}`}>{children}</div>
 }
 
-/** Auth Card with the step layout (padding 48, gap 24) used by 3b, 3c, 3e and recovery. */
 export function StepCard({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: FormEvent) => void }) {
   return (
     <form
@@ -39,7 +37,6 @@ export function BackButton({ onClick, label = 'Back' }: { onClick: () => void; l
   )
 }
 
-/** Grey chip showing the email being used, with an "Edit" action. */
 export function EmailChip({ email, onEdit }: { email: string; onEdit: () => void }) {
   return (
     <div className="flex h-14 items-center justify-between gap-4 rounded-[8px] bg-chip px-4">

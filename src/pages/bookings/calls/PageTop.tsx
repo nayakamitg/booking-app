@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { btn, textLink } from './classes'
 import { AVAILABILITY_URL, type Layout } from './data'
 
-/** Figma "Header": title block + "Manage availability & Pricing" (+ "Schedule a brand call"). */
 export function PageHeader({ brandButton }: { brandButton: boolean }) {
   return (
     <header className="flex items-center gap-3 max-xl:flex-wrap max-xl:gap-y-4">
@@ -13,7 +12,6 @@ export function PageHeader({ brandButton }: { brandButton: boolean }) {
           Manage 1:1 call requests from fans and brands, and your upcoming calls.
         </p>
       </div>
-      {/* Buttons are grouped so they wrap together; on phones each fills the row. */}
       <div className="flex items-center gap-3 max-sm:w-full max-sm:flex-wrap">
         <Link to={AVAILABILITY_URL} className={`${btn.secondaryMd} max-sm:flex-1`}>
           <CalendarIcon size={16} color="#353241" aria-hidden />
@@ -32,7 +30,6 @@ export function PageHeader({ brandButton }: { brandButton: boolean }) {
 
 const STATS = ['Total live streams', 'Total video calls', 'Total audio calls', 'Total bookings']
 
-/** Four "Total …" cards with the hairline under them (Figma D18, 1093 × 158). */
 export function StatsStrip() {
   return (
     <section aria-label="Overview" className="relative h-[158px] pr-[7px] max-xl:h-auto max-xl:pr-0 max-xl:pb-6">
@@ -77,7 +74,6 @@ type ToggleRowProps = {
   onAudience: (a: 'fans' | 'brands') => void
 }
 
-/** Row above the lists: optional Brands/Fans switch + "Past calls ›". */
 export function ToggleRow({ variant, audience, onAudience }: ToggleRowProps) {
   const big = variant === 'past14'
   const past = (

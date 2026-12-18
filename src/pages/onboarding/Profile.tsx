@@ -17,7 +17,6 @@ const PHOTO_ERRORS: Record<Exclude<PhotoError, null>, string> = {
   'too-large': 'This file is too large. Please use a PNG or JPG under 5MB.',
 }
 
-/** Suggestions shown under a taken username (Figma: aanya.kapoor · aanya_k · itsaanya). */
 function suggestionsFor(username: string, first: string, last: string) {
   const base = (first || username).toLowerCase().replace(/[^a-z0-9]/g, '') || username
   const l = last.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -25,10 +24,6 @@ function suggestionsFor(username: string, first: string, last: string) {
   return list.filter((s) => !TAKEN_USERNAMES.includes(s))
 }
 
-/**
- * 3f — Profile Completion (PRO-001 / PRO-002) with photo upload + crop.
- * Deep links (?state=): filled, photo, error-photo, error-file, error-username, crop, crop-failed.
- */
 export default function Profile() {
   const navigate = useNavigate()
   const flow = useAuthFlow()
@@ -81,6 +76,12 @@ export default function Profile() {
     setUsernameTaken(taken)
     if (missingPhoto || taken || photoError) return
     updateFlow({ firstName: first.trim(), lastName: last.trim(), username: username.trim(), photo })
+    localStorage.setItem("userData", JSON.stringify({
+      name: `${first.trim()} ${last.trim()}`,
+      photo:photo || "",
+      email: flow.email,
+      isAuthenticated:true
+    }))
     navigate('/onboarding/website')
   }
 

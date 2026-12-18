@@ -1,13 +1,14 @@
 import { PEOPLE, type PersonKey } from '../../assets/people'
 
 type PhotoProps = {
-  person: PersonKey
+  person?: PersonKey
   size?: number
   className?: string
+  src?: string
 }
 
-/** Round photo avatar (Figma: "Avatars People"). */
 export function PhotoAvatar({ person, size = 24, className = '' }: PhotoProps) {
+  if (!person) return null
   return (
     <img
       src={PEOPLE[person].src}
@@ -19,6 +20,18 @@ export function PhotoAvatar({ person, size = 24, className = '' }: PhotoProps) {
     />
   )
 }
+export function ImageAvatar({ src, size = 24, className = '' }: PhotoProps) {
+  return (
+    <img
+      src={src}
+      alt=""
+      width={size}
+      height={size}
+      className={`shrink-0 rounded-full object-cover ${className}`}
+      style={{ width: size, height: size }}
+    />
+  )
+}
 
 type InitialProps = {
   initials: string
@@ -26,7 +39,6 @@ type InitialProps = {
   className?: string
 }
 
-/** Dark circle with initials (Figma: "Avatars", Type=Initial Name, fill #2b2b2b). */
 export function InitialAvatar({ initials, size = 32, className = '' }: InitialProps) {
   return (
     <span

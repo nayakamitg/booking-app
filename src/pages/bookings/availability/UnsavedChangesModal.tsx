@@ -14,10 +14,6 @@ const COPY = {
   },
 } as const
 
-/**
- * Figma "Modal / Unsaved changes" (C41, leaving the page) and "Modal / Unsaved tab"
- * (C42, switching to Pricing): 440 × 214, padding 24, gap 14.
- */
 export function UnsavedChangesModal({
   variant,
   saving,

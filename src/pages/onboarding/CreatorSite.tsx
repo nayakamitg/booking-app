@@ -20,12 +20,7 @@ import creator from '../../assets/img/site-creator.jpg'
 import yoga from '../../assets/img/site-yoga.jpg'
 import { LOCKED_DOTS, VIDEO_DOTS, type Dot } from './sparkles'
 
-/**
- * "1a — Creator Website Home (Desktop)" — the sample creator site shown inside the
- * 3g browser mock. Built at its native 1440px width; the parent scales it to 791px
- * (Figma scale 0.549305), so every number here is the Figma value ÷ 0.549305.
- * Colour accent and font family come from the Customize panel.
- */
+/** Built at 1440px and scaled down by 0.549305, so sizes here are the Figma values ÷ 0.549305. */
 export const SITE_WIDTH = 1440
 export const SITE_HEIGHT = 3704
 
@@ -48,8 +43,6 @@ export function CreatorSite({ accent, fontFamily }: { accent: string; fontFamily
   )
 }
 
-/* ---------------------------------- header --------------------------------- */
-
 function SiteHeader() {
   return (
     <header className="relative h-[72px] border-b border-line bg-white">
@@ -70,8 +63,6 @@ function SiteHeader() {
     </header>
   )
 }
-
-/* ------------------------------ column 1: profile ----------------------------- */
 
 function ProfileColumn() {
   return (
@@ -125,8 +116,6 @@ function ProfileColumn() {
     </div>
   )
 }
-
-/* ------------------------------- column 2: feed ------------------------------- */
 
 const Divider = () => <div className="h-px w-full shrink-0 bg-line-soft" />
 
@@ -215,7 +204,6 @@ function FeedColumn() {
       </div>
       <span className="text-[15px] leading-6 font-semibold">Recent</span>
 
-      {/* Carousel · 7 images · pinned */}
       <article className="flex flex-col gap-3">
         <Meta>
           <PushPinIcon size={13} color="#6c6c77" />
@@ -239,7 +227,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Text post */}
       <article className="flex flex-col gap-2">
         <Meta>2h ago</Meta>
         <p className="text-[16px] leading-5 font-medium">
@@ -250,7 +237,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Photo · 3 images */}
       <article className="flex flex-col gap-[6px]">
         <Meta>5h ago</Meta>
         <div className="flex h-[340px] gap-[3px] overflow-hidden rounded-[16px]">
@@ -264,7 +250,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Reel · 9:16 */}
       <article className="flex flex-col gap-[6px]">
         <Meta>18h ago</Meta>
         <div className="flex justify-center">
@@ -280,7 +265,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Text · new post */}
       <article className="flex flex-col gap-2">
         <Meta
           right={
@@ -295,7 +279,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Video · 16:9 · pay-per-view */}
       <article className="flex flex-col gap-[6px]">
         <Meta
           right={
@@ -321,7 +304,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Poll */}
       <article className="flex flex-col gap-[10px]">
         <Meta>2d ago</Meta>
         {[
@@ -341,7 +323,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Photo · members · locked */}
       <article className="flex flex-col gap-[6px]">
         <Meta
           right={
@@ -372,7 +353,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Audio */}
       <article className="flex flex-col gap-[6px]">
         <Meta>4d ago</Meta>
         <div className="flex h-[60px] items-center gap-[14px] rounded-[14px] bg-line-soft pr-[24px] pl-[11px]">
@@ -390,7 +370,6 @@ function FeedColumn() {
       </article>
       <Divider />
 
-      {/* Photo */}
       <article className="flex flex-col gap-[6px]">
         <Meta>6d ago</Meta>
         <img src={coffee} alt="" className="h-[280px] w-full rounded-[16px] object-cover" />
@@ -405,8 +384,6 @@ const WAVE = [
   6, 20, 28, 25, 13, 14, 25, 28, 20, 6, 20, 28, 25, 13, 14, 25, 28, 20, 7, 21, 28, 25, 13, 14, 26, 28, 20, 7, 21, 28,
   24, 12, 15, 26,
 ]
-
-/* ------------------------- column 3: announcements & plans ------------------------- */
 
 function SideColumn() {
   return (
@@ -426,7 +403,7 @@ function SideColumn() {
               <br />
               Slow Morning Routine
             </p>
-            {/* Figma stacks the date at y218 and the button at y225, so the button overlaps the date's lower half */}
+            {/* The button intentionally overlaps the date, as in Figma. */}
             <span className="absolute top-[218px] left-5 text-[13px] leading-[17px] text-white/75">
               Sun, Aug 24 · 7:00 PM
             </span>
@@ -472,8 +449,6 @@ function Plan({ name, price, desc }: { name: string; price: string; desc: string
   )
 }
 
-/* ---------------------------------- footer --------------------------------- */
-
 function SiteFooter() {
   return (
     <footer className="absolute top-[3532px] left-0 h-[172px] w-full border-t border-line bg-white px-20">
@@ -499,7 +474,6 @@ function SiteFooter() {
   )
 }
 
-/** The dark "Create your own website" badge that floats over the preview. */
 export function StickyBadge() {
   return (
     <span className="flex h-11 items-center gap-2 rounded-full bg-ink px-[18px] text-[14px] leading-[18px] font-semibold whitespace-nowrap text-white shadow-[0_6px_16px_rgba(0,0,0,0.18)]">

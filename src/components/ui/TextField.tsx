@@ -2,20 +2,13 @@ import { EyeIcon, EyeSlashIcon, WarningIcon } from '@phosphor-icons/react'
 import { forwardRef, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
-  /** Red border: 1.5px in most error frames, 1px in "Weak Password". */
   error?: boolean
   errorWidth?: 1 | 1.5
   font?: 'geist' | 'inter'
-  /** Adds the 20px eye toggle (Figma "Password Visibility Toggle"). */
   revealable?: boolean
-  /** Start with the password visible (3c "Weak Password" shows the typed value). */
   defaultShown?: boolean
 }
 
-/**
- * Figma "Textfield": 56px tall, white, 1px #e2e0e6 border, radius 8, 16px side padding,
- * 16/24 text (#353241 value, #6c6c77 placeholder).
- */
 export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
   { error, errorWidth = 1.5, font = 'geist', revealable, defaultShown = false, className = '', type = 'text', ...rest },
   ref,
@@ -54,7 +47,6 @@ export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
   )
 })
 
-/** Warning icon + message row (Inter 12, gap 6). */
 export function FieldError({
   children,
   color = '#db332e',
@@ -64,7 +56,6 @@ export function FieldError({
   nowrap,
 }: {
   children: ReactNode
-  /** Keep the message on one line (Figma text boxes overflow the row rather than wrap). */
   nowrap?: boolean
   color?: string
   iconSize?: number

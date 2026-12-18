@@ -1,6 +1,5 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom'
 import Landing from './pages/Landing'
-import Screens from './pages/Screens'
 import CheckInbox from './pages/auth/CheckInbox'
 import CreatePassword from './pages/auth/CreatePassword'
 import Password from './pages/auth/Password'
@@ -11,15 +10,12 @@ import AvailabilityPage from './pages/bookings/availability/AvailabilityPage'
 import CallsPage from './pages/bookings/calls/CallsPage'
 import Profile from './pages/onboarding/Profile'
 import Website from './pages/onboarding/Website'
+import { Authenticate } from './components/auth/Authenticate'
 
-/**
- * A data router is used (not <BrowserRouter>) so pages can call useBlocker,
- * e.g. the availability editor's "Unsaved changes" modal.
- */
+// Data router is required for useBlocker (unsaved-changes modal).
 export const router = createBrowserRouter([
   { path: '/', element: <Landing /> },
 
-  // Login flow (Figma section 1:1526)
   { path: '/signin', element: <SignIn /> },
   { path: '/signin/password', element: <Password /> },
   { path: '/signin/create-password', element: <CreatePassword /> },
@@ -29,12 +25,10 @@ export const router = createBrowserRouter([
   { path: '/onboarding/profile', element: <Profile /> },
   { path: '/onboarding/website', element: <Website /> },
 
-  // Booking flow (Figma section 3:3833)
-  { path: '/bookings', element: <CallsPage /> },
-  { path: '/bookings/availability', element: <AvailabilityPage /> },
+  { path: '/bookings', element: <Authenticate> <CallsPage /> </Authenticate>},
+  { path: '/bookings/availability', element: <Authenticate> <AvailabilityPage />  </Authenticate>},
 
-  // Reviewer index of every Figma frame
-  { path: '/screens', element: <Screens /> },
+  
 
   { path: '*', element: <Navigate to="/" replace /> },
 ])

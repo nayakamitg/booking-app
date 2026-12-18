@@ -9,11 +9,9 @@ type LetterAvatarProps = {
   size: number
   fontSize: number
   lineHeight: number
-  /** Dark variant used on the "Next call" card. */
   dark?: boolean
 }
 
-/** Initial bubble (Figma "Avatar" frames: #f5f6f9 circle, SemiBold initial). */
 export function LetterAvatar({ letter, size, fontSize, lineHeight, dark = false }: LetterAvatarProps) {
   return (
     <span
@@ -28,7 +26,6 @@ export function LetterAvatar({ letter, size, fontSize, lineHeight, dark = false 
   )
 }
 
-/** 24px avatar in lists: photo in C1, initial bubble in the other frames. */
 export function ListAvatar({ photo, person, initial }: { photo: boolean; person: PersonKey; initial: string }) {
   return photo ? (
     <PhotoAvatar person={person} size={24} />
@@ -46,7 +43,6 @@ export function KindIcon({ kind, size, color = '#353241', className = '' }: Kind
 
 type SectionHeadProps = { id: string; title: string; count: number; hint?: string }
 
-/** "NEEDS YOUR RESPONSE  [2]  ……  hint" row. */
 export function SectionHead({ id, title, count, hint }: SectionHeadProps) {
   return (
     <div className="flex h-[18px] items-center gap-2 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-1">
@@ -66,7 +62,6 @@ export function SectionHead({ id, title, count, hint }: SectionHeadProps) {
   )
 }
 
-/** Quiet empty state used when a list has been cleared. */
 export function EmptyState({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="animate-fade-in flex flex-col gap-1 px-5 py-6">

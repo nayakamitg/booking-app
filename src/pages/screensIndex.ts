@@ -1,6 +1,5 @@
 export type ScreenItem = { name: string; figma: string; to: string }
 
-/** Figma frame → route that reproduces it. Used by /screens. */
 export const SCREEN_GROUPS: { title: string; items: ScreenItem[] }[] = [
   {
     title: 'Login flow',
@@ -37,7 +36,7 @@ export const SCREEN_GROUPS: { title: string; items: ScreenItem[] }[] = [
     title: 'Booking flow · Calls',
     items: [
       { name: 'C0 · First visit (no bookings yet)', figma: '3:6382', to: '/bookings?state=intro' },
-      { name: 'C1 · Calls landing (fans)', figma: '3:3860', to: '/bookings' },
+      { name: 'C1 · Calls landing (fans)', figma: '3:3860', to: '/bookings?state=landing' },
       { name: 'C23 · Fan request details panel', figma: '3:4092', to: '/bookings?state=details' },
       { name: 'C36 · Decline request modal', figma: '3:4641', to: '/bookings?state=decline' },
       { name: 'C32 · After decline (refunded)', figma: '3:4414', to: '/bookings?state=declined' },

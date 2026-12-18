@@ -12,11 +12,6 @@ import { EXISTING_EMAIL, formatIndianPhone, isValidEmail, updateFlow, useAuthFlo
 
 type Mode = 'email' | 'phone'
 
-/**
- * 3a — Sign In or Sign Up (ACC-001 / ACC-001a).
- * Figma states: default, filled, invalid-email error, phone default, phone filled.
- * Deep links: ?mode=phone, ?state=filled | error.
- */
 export default function SignIn() {
   const navigate = useNavigate()
   const flow = useAuthFlow()

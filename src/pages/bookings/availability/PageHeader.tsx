@@ -4,7 +4,6 @@ import type { Tab } from './availabilityData'
 
 export type SaveButtonState = 'disabled' | 'enabled' | 'saving'
 
-/** "← Bookings" (Figma "Back", 77 × 17). */
 export function BackLink() {
   return (
     <Link
@@ -17,7 +16,6 @@ export function BackLink() {
   )
 }
 
-/** Primary header button: "Save availability" — disabled (C5), enabled (C25), "Saving…" (C40). */
 export function SaveButton({
   state,
   label,
@@ -49,7 +47,6 @@ export function SaveButton({
   )
 }
 
-/** Figma "Header": title block (fills) · Timezone · Save. Phones: title on its own line, then Timezone + Save. */
 export function PageHeader({
   title,
   saveState,
@@ -90,7 +87,6 @@ const TABS: { id: Tab; label: string; Icon: typeof CalendarIcon }[] = [
   { id: 'pricing', label: 'Pricing', Icon: CurrencyCircleDollarIcon },
 ]
 
-/** Figma "Tabs" (253 × 46) — only in the tabbed frames (C27, C41, C42). */
 export function PageTabs({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void }) {
   return (
     <div

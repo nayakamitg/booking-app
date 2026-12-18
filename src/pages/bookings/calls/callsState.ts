@@ -20,7 +20,6 @@ export type ToastData = {
   tone: 'success' | 'neutral'
   text: string
   undo?: UndoAction
-  /** Deep-linked toasts stay until dismissed so the frame can be reviewed. */
   persist?: boolean
 }
 
@@ -54,12 +53,11 @@ export type CallsAction =
   | { type: 'cancelAllUpcoming' }
   | { type: 'undo' }
   | { type: 'dismissToast'; id: number }
-  | { type: 'joinCall'; text: string }
   | { type: 'dismissNotification' }
   | { type: 'remindLater' }
   | { type: 'setAudience'; audience: 'fans' | 'brands' }
 
-const DEFAULT_CLOCK = -(2 * 60 + 15) * 60 // "Starts in 2h 15m"
+const DEFAULT_CLOCK = -(2 * 60 + 15) * 60
 
 export function initCallsState(slug: CallsSlug): CallsState {
   const base: CallsState = {
@@ -250,9 +248,6 @@ export function callsReducer(state: CallsState, action: CallsAction): CallsState
 
     case 'dismissToast':
       return state.toast?.id === action.id ? { ...state, toast: null } : state
-
-    case 'joinCall':
-      return withToast({ ...state, notification: null }, { tone: 'neutral', text: action.text })
 
     case 'dismissNotification':
       return { ...state, notification: null }

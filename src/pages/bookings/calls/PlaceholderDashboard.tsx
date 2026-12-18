@@ -2,10 +2,6 @@ const STAT_CARDS = [0, 1, 2, 3]
 const PANELS = [0, 1]
 const LINES = [320, 220, 320, 220, 320, 220]
 
-/**
- * Stand-in "any page" of the dashboard behind the call notifications
- * (Figma C51 "Main (placeholder dashboard)").
- */
 export function PlaceholderDashboard() {
   return (
     <div className="flex flex-col gap-6 px-10 pt-8 pb-8 max-xl:px-8 max-lg:px-6 max-lg:pt-6 max-sm:gap-4 max-sm:px-4 max-sm:pt-5">

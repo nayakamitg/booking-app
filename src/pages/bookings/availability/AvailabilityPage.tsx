@@ -28,7 +28,6 @@ import {
   type Tab,
 } from './availabilityData'
 
-/** How long "Saving…" shows before the "Changes saved" toast (C40 → C40b). */
 const SAVE_MS = 1200
 const TOAST_MS = 3500
 
@@ -41,7 +40,6 @@ type PendingSave =
   | { scope: 'availability'; snapshot: Schedule; then: 'leave' | 'pricing' | null }
   | { scope: 'pricing'; snapshot: Pricing; then: null }
 
-/** Apply the inline editor to the schedule; null if the range is invalid. */
 function commitEditing(s: Schedule, e: Editing): Schedule | null {
   const day = s.days.find((d) => d.key === e.day)
   if (!day) return null
@@ -51,14 +49,8 @@ function commitEditing(s: Schedule, e: Editing): Schedule | null {
   return { ...s, days: s.days.map((d) => (d.key === e.day ? { ...d, enabled: true, blocks } : d)) }
 }
 
-/** Frames drawn with the older sidebar (no DM Automation / Learn & Earn, white background). */
 const LEGACY_SIDEBAR_SLUGS = new Set<StateSlug>(['add-hours', 'copy', 'copy-again', 'saving', 'saved'])
 
-/**
- * Bookings → Availability & pricing.
- * Plain URL = Figma C5; `?state=<slug>` opens any other frame; `?tab=availability|pricing`
- * is the live page with the Availability / Pricing tabs (as in C27, C41, C42).
- */
 export default function AvailabilityPage() {
   const [params] = useSearchParams()
   const raw = params.get('state')
@@ -97,8 +89,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
   const dirty = forceDirty || scheduleChanged || editing !== null
   const pricingDirty = pricing.video !== pricingBaseline.video || pricing.voice !== pricingBaseline.voice
 
-  /* ---------------------------------------------------------------- leaving with unsaved changes (C41) */
-
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) => dirty && !pendingLeave && currentLocation.pathname !== nextLocation.pathname,
   )
@@ -118,8 +108,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
     window.addEventListener('beforeunload', onBeforeUnload)
     return () => window.removeEventListener('beforeunload', onBeforeUnload)
   }, [slug, scheduleChanged])
-
-  /* ---------------------------------------------------------------- saving (C40 → C40b) */
 
   useEffect(() => {
     if (!pending || frozen) return
@@ -169,8 +157,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
     setEditing(null)
     setCopyFrom(null)
   }
-
-  /* ---------------------------------------------------------------- editing */
 
   const mutate = (fn: (s: Schedule) => Schedule) => {
     setSchedule(fn)
@@ -249,8 +235,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
     setPreset(null)
   }
 
-  /* ---------------------------------------------------------------- tabs (C42) */
-
   const changeTab = (next: Tab) => {
     if (next === tab) return
     setCopyFrom(null)
@@ -261,8 +245,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
     setTab(next)
   }
 
-  /* ---------------------------------------------------------------- render */
-
   const saveState = (scope: Tab, isDirty: boolean): SaveButtonState =>
     pending?.scope === scope ? 'saving' : isDirty ? 'enabled' : 'disabled'
 
@@ -270,7 +252,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
 
   return (
     <DashboardLayout sidebar={slug && LEGACY_SIDEBAR_SLUGS.has(slug) ? 'legacy' : 'current'}>
-      {/* Desktop = Figma "Main" padding 28 40 48 40; smaller on tablet/phone, with room for the floating link. */}
       <div className="flex flex-col gap-6 px-10 pt-7 pb-12 max-xl:pb-24 max-lg:px-6 max-lg:pt-6 max-sm:gap-5 max-sm:px-4 max-sm:pt-5">
         <BackLink />
         <PageHeader
@@ -291,7 +272,6 @@ function AvailabilityEditor({ slug, tabParam }: { slug: StateSlug | null; tabPar
             <div className="min-w-0 flex-1">
               <WeeklyHoursCard days={schedule.days} editing={editing} copyFrom={copyFrom} handlers={handlers} />
             </div>
-            {/* Below xl the side cards move under the weekly hours: two columns on tablets, one on phones. */}
             <div className="flex w-[360px] shrink-0 flex-col gap-4 max-xl:grid max-xl:w-full max-xl:grid-cols-2 max-xl:items-start max-md:grid-cols-1">
               <UnavailableDaysCard
                 overrides={schedule.overrides}

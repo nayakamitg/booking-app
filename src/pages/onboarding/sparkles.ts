@@ -1,4 +1,3 @@
-// Sparkle dots drawn over locked media in the 3g preview (extracted from Figma).
 // [left %, top %, diameter px at 1440 scale, colour, opacity]
 export type Dot = [number, number, number, string, number]
 export const VIDEO_DOTS: Dot[] = [

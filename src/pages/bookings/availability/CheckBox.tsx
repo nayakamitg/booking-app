@@ -3,17 +3,12 @@ import { CheckIcon } from '@phosphor-icons/react'
 type CheckBoxProps = {
   checked: boolean
   onChange: (checked: boolean) => void
-  /** 20 = day row checkbox (C5), 18 = popover option (C26). */
   size?: 20 | 18
   disabled?: boolean
   label?: string
   id?: string
 }
 
-/**
- * Native checkbox styled like Figma "Checkbox"/"cb": black fill + white check when on,
- * white with a #d8d5cf border when off, #f3f2f0 when disabled (C26b "Same hours").
- */
 export function CheckBox({ checked, onChange, size = 20, disabled = false, label, id }: CheckBoxProps) {
   const border = size === 20 ? 'border-[1.5px]' : 'border'
   const look = disabled

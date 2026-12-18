@@ -5,20 +5,13 @@ type ModalProps = {
   open: boolean
   onClose: () => void
   children: ReactNode
-  /** Panel width in px (Figma modals are 560 wide); capped to the viewport minus 16px each side. */
   width?: number
-  /** Scrim colour; Figma uses #18171d at 45% for dashboard modals. */
   scrimClassName?: string
   panelClassName?: string
-  /** Distance from the top of the viewport; omit to centre vertically. */
   top?: number
   labelledBy?: string
 }
 
-/**
- * Dashboard modal shell (Figma "Modal / …": white, radius 18, padding 28, gap 18,
- * shadow 0 8 24 rgba(0,0,0,.2)). Closes on Escape and on scrim click.
- */
 export function Modal({
   open,
   onClose,

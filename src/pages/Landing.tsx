@@ -1,9 +1,5 @@
 import { Link } from 'react-router-dom'
 
-/**
- * Landing Page — Lo-Fi (Dummy), 1440 × 1396.
- * Entry point of the prototype: "Sign In" / "Join as a Creator" / "Get Started" open 3a.
- */
 export default function Landing() {
   return (
     <div className="min-h-screen bg-[#fafafa] font-inter">

@@ -13,7 +13,6 @@ type Props = {
   onConfirm: () => void
 }
 
-/** "Decline Priya’s request?" (Figma C36 "Modal / Decline request", 560 × 542). */
 export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
   const [reason, setReason] = useState<(typeof REASONS)[number]>(REASONS[0])
   const [message, setMessage] = useState('')
@@ -21,7 +20,6 @@ export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
 
   return (
     <Modal open onClose={onCancel} labelledBy="decline-title">
-      {/* Head */}
       <div className="flex items-center gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
           <h2 id="decline-title" className="text-[19px] leading-[25px] font-semibold text-ink-strong">
@@ -41,7 +39,6 @@ export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
         </button>
       </div>
 
-      {/* Reason */}
       <div className="flex flex-col gap-2">
         <p id="decline-reason" className="text-[13px] leading-[17px] font-semibold text-ink">
           Reason
@@ -67,7 +64,6 @@ export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
         </div>
       </div>
 
-      {/* Message field */}
       <div className="flex flex-col gap-[6px]">
         <div className="flex items-center gap-[6px]">
           <label htmlFor="decline-message" className="text-[13px] leading-[17px] font-semibold text-ink">
@@ -96,7 +92,6 @@ export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
         </div>
       </div>
 
-      {/* Send booking link */}
       <label className="flex cursor-pointer items-start gap-[10px]">
         <input
           type="checkbox"
@@ -120,7 +115,6 @@ export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
         </span>
       </label>
 
-      {/* What happens */}
       <div className="flex items-center gap-2 rounded-[10px] bg-[#f5f6f9] px-3 py-[10px]">
         <WalletIcon size={14} color="#353241" className="shrink-0" aria-hidden />
         <p className="text-[12px] leading-[17px] text-ink">
@@ -128,7 +122,6 @@ export function DeclineModal({ request: r, onCancel, onConfirm }: Props) {
         </p>
       </div>
 
-      {/* Footer */}
       <div className="flex items-start justify-end gap-[10px]">
         <button type="button" onClick={onCancel} className={`${btn.secondaryMd} max-sm:flex-1`}>
           Cancel

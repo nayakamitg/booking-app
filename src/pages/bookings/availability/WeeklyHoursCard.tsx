@@ -19,10 +19,6 @@ export type WeeklyHoursHandlers = {
   onApplyCopy: (source: DayKey, targets: DayKey[]) => void
 }
 
-/**
- * Figma "Time block" chip (e.g. 149 × 33). Click to edit; hover/focus reveals a remove ✕
- * (always shown on phones and touch screens, with a bigger hit area there).
- */
 function TimeChip({ block, onEdit, onRemove }: { block: Block; onEdit: () => void; onRemove: () => void }) {
   const label = formatRange(block)
   return (
@@ -47,7 +43,6 @@ function TimeChip({ block, onEdit, onRemove }: { block: Block; onEdit: () => voi
   )
 }
 
-/** Figma "Day / Monday" … "Day / Sunday" (666 × 57 on, 666 × 44 off, 666 × 107 while adding). */
 function DayRow({
   day,
   days,
@@ -81,7 +76,6 @@ function DayRow({
 
   return (
     // Lift the row above the rows below it while it hosts the editor dropdown or the copy popover.
-    // Phones: checkbox · name · Copy on the first line, the time blocks wrap onto the lines below.
     <div
       className={`relative flex items-center gap-4 py-3 max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-[10px] ${editingHere || copyOpen ? 'z-10' : ''}`}
     >
@@ -166,7 +160,6 @@ function DayRow({
   )
 }
 
-/** Figma "Card / Weekly hours" (716 wide at 1440). */
 export function WeeklyHoursCard({
   days,
   editing,

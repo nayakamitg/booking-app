@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 
 const LINK = 'creator.link/aisha'
 
-/** Bottom-right pill with the creator's public booking link (Figma "Floating booking link"). */
 export function FloatingBookingLink() {
   const [copied, setCopied] = useState(false)
 

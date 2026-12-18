@@ -8,18 +8,12 @@ function listWithAnd(items: string[]) {
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 }
 
-/** Which days start ticked: other weekdays that differ; if none, any other day that's on (C26 → Tue–Fri, C26b → Sat). */
 function defaultTargets(candidates: Day[]): DayKey[] {
   const open = candidates.filter((d) => d.enabled)
   const weekdays = open.filter((d) => WEEKDAYS.includes(d.key))
   return (weekdays.length ? weekdays : open).map((d) => d.key)
 }
 
-/**
- * Figma "Popover / Copy hours" (280 wide) — C26, and the C26b variant where some
- * days already match ("Same hours" + the note). Positioned under its day row;
- * on phones (`asSheet`) it becomes a bottom sheet portalled to <body>.
- */
 export function CopyHoursPopover({
   source,
   days,
@@ -52,7 +46,6 @@ export function CopyHoursPopover({
         ? `Copy to ${pickedDays[0].name}`
         : `Copy to ${pickedDays.length} days`
 
-  // Sheet mode: Escape closes it and the page behind doesn't scroll.
   useEffect(() => {
     if (!asSheet) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCancel()

@@ -6,12 +6,6 @@ import { PrimaryButton } from '../../components/ui/Button'
 import { FieldError, TextField } from '../../components/ui/TextField'
 import { isStrongPassword, useAuthFlow } from '../../lib/authFlow'
 
-/**
- * 3c — Continue with Email (New Account).
- * Figma states: default, filled (valid), weak password. Deep links: ?state=filled | error.
- * The button only enables for a strong password; the weak-password message shows once the
- * field loses focus (or Enter is pressed) with an invalid value.
- */
 export default function CreatePassword() {
   const navigate = useNavigate()
   const flow = useAuthFlow()

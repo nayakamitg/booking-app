@@ -4,7 +4,6 @@ import { BackButton, EmailChip, StepCard, StepHeading } from '../../components/a
 import { PrimaryButton } from '../../components/ui/Button'
 import { EXISTING_EMAIL, useAuthFlow } from '../../lib/authFlow'
 
-/** 3b-recovery-2 — Check Your Inbox, ACC-006. */
 export default function CheckInbox() {
   const navigate = useNavigate()
   const flow = useAuthFlow()

@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useReducer } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useReducer, useState } from 'react'
 import { FloatingBookingLink } from '../../../components/dashboard/FloatingBookingLink'
 import { EmptyState } from './Bits'
+import { CallRoom } from './CallRoom'
+import { liveCallActions, useLiveCall, withLiveTimes } from './liveCall'
 import { callsReducer, initCallsState } from './callsState'
 import { LAYOUTS, LIVE_CALL_ID, phaseOf, type CallsSlug } from './data'
 import { DeclineModal } from './DeclineModal'
@@ -15,19 +16,16 @@ import { UpcomingSection } from './UpcomingSection'
 
 const TOAST_MS = 6000
 
-/**
- * The interactive Calls page. `slug` only seeds the initial state (and picks the
- * frame-specific chrome); everything after that is driven by clicks and the
- * simulated clock for today's call.
- */
-export function CallsScreen({ slug }: { slug: CallsSlug }) {
+export function CallsScreen({ slug, live }: { slug: CallsSlug; live: boolean }) {
   const [state, dispatch] = useReducer(callsReducer, slug, initCallsState)
-  const navigate = useNavigate()
   const layout = LAYOUTS[slug]
   const anyPage = slug === 'notify-upcoming' || slug === 'notify-started'
-  const phase = phaseOf(state.clockSec)
+  const liveState = useLiveCall()
+  const clockSec = live ? liveState.clockSec : state.clockSec
+  const phase = phaseOf(clockSec)
+  const [demoRoom, setDemoRoom] = useState(false)
+  const [demoEnded, setDemoEnded] = useState(false)
 
-  // Simulated clock: one tick per second, relative to the start of today's call.
   useEffect(() => {
     const id = window.setInterval(() => dispatch({ type: 'tick' }), 1000)
     return () => window.clearInterval(id)
@@ -45,19 +43,22 @@ export function CallsScreen({ slug }: { slug: CallsSlug }) {
   const cancelDecline = useCallback(() => dispatch({ type: 'cancelDecline' }), [])
   const closeMenu = useCallback(() => dispatch({ type: 'closeMenu' }), [])
 
-  const liveCall = state.upcoming.find((c) => c.id === LIVE_CALL_ID) ?? null
+  const ended = live ? liveState.status === 'ended' : demoEnded
+  const hidden = ended || (live && liveState.status === 'cancelled')
+  const upcoming = state.upcoming
+    .filter((c) => !(hidden && c.id === LIVE_CALL_ID))
+    .map((c) => (live && c.id === LIVE_CALL_ID ? withLiveTimes(c, liveState.startAt) : c))
+  const liveCall = upcoming.find((c) => c.id === LIVE_CALL_ID) ?? null
 
-  const join = (mode: 'lobby' | 'join') => {
-    if (anyPage) {
-      // From "any page" the notification takes the creator to the Calls page.
-      navigate(`/bookings?state=${mode === 'lobby' ? 'join-window' : 'call-started'}`)
-      return
-    }
-    const who = liveCall?.first ?? 'your fan'
-    dispatch({
-      type: 'joinCall',
-      text: mode === 'lobby' ? `Opening the lobby for your call with ${who}…` : `Joining your call with ${who}…`,
-    })
+  const join = () => {
+    dispatch({ type: 'dismissNotification' })
+    if (live) liveCallActions.openRoom()
+    else setDemoRoom(true)
+  }
+  const leaveRoom = useCallback(() => setDemoRoom(false), [])
+  const cancelAll = () => {
+    if (live && liveCall) liveCallActions.cancel()
+    dispatch({ type: 'cancelAllUpcoming' })
   }
 
   const panelRequest =
@@ -80,14 +81,9 @@ export function CallsScreen({ slug }: { slug: CallsSlug }) {
           {layout.statsStrip ? <StatsStrip /> : null}
 
           <div className="flex items-start gap-6 max-xl:flex-col max-xl:items-stretch">
-            {/*
-              Below 1280px the columns stack. The "Next call" card holds the only
-              time-sensitive action (countdown + Join), so it moves above the lists
-              instead of ending up below every request card.
-            */}
             {liveCall ? (
               <div className="hidden max-xl:block">
-                <NextCallCard call={liveCall} phase={phase} clockSec={state.clockSec} onJoin={join} />
+                <NextCallCard call={liveCall} phase={phase} clockSec={clockSec} onJoin={join} />
               </div>
             ) : null}
 
@@ -114,15 +110,15 @@ export function CallsScreen({ slug }: { slug: CallsSlug }) {
                     onAccept={(id) => dispatch({ type: 'accept', id })}
                   />
                   <UpcomingSection
-                    calls={state.upcoming}
+                    calls={upcoming}
                     layout={layout}
                     phase={phase}
-                    clockSec={state.clockSec}
+                    clockSec={clockSec}
                     menuFor={state.menuFor}
                     onDetails={(id) => dispatch({ type: 'openPanel', panel: { kind: 'upcoming', id } })}
                     onOpenMenu={(id) => dispatch({ type: 'openMenu', id })}
                     onCloseMenu={closeMenu}
-                    onCancelAll={() => dispatch({ type: 'cancelAllUpcoming' })}
+                    onCancelAll={cancelAll}
                     onJoin={join}
                   />
                 </>
@@ -132,13 +128,23 @@ export function CallsScreen({ slug }: { slug: CallsSlug }) {
             <RightColumn
               layout={layout}
               phase={phase}
-              clockSec={state.clockSec}
+              clockSec={clockSec}
               nextCall={liveCall}
               requestCount={state.requests.length}
-              upcomingCount={state.upcoming.length}
+              upcomingCount={upcoming.length}
               onJoin={join}
             />
           </div>
+
+          {live && state.audience === 'fans' && upcoming.length > 0 ? (
+            <button
+              type="button"
+              onClick={cancelAll}
+              className="flex h-[42px] cursor-pointer items-center justify-center self-center rounded-[10px] bg-[#e5484d] px-[18px] text-[14px] leading-[18px] font-semibold text-white transition-colors hover:bg-[#ce4044] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5484d] max-sm:w-full"
+            >
+              Cancel all upcoming calls
+            </button>
+          ) : null}
         </div>
       )}
 
@@ -164,13 +170,33 @@ export function CallsScreen({ slug }: { slug: CallsSlug }) {
         />
       ) : null}
 
-      {state.toast ? <Toast toast={state.toast} onUndo={() => dispatch({ type: 'undo' })} /> : null}
+      {state.toast ? (
+        <Toast
+          toast={state.toast}
+          onUndo={() => {
+            if (live && state.toast?.undo?.type === 'restore-upcoming') liveCallActions.restore()
+            dispatch({ type: 'undo' })
+          }}
+        />
+      ) : null}
 
-      {state.notification && liveCall ? (
+      {demoRoom && liveCall ? (
+        <CallRoom
+          call={liveCall}
+          clockSec={clockSec}
+          onLeave={leaveRoom}
+          onEnd={() => {
+            setDemoRoom(false)
+            setDemoEnded(true)
+          }}
+        />
+      ) : null}
+
+      {!live && !demoRoom && state.notification && liveCall ? (
         <CallNotification
           kind={state.notification}
           call={liveCall}
-          clockSec={state.clockSec}
+          clockSec={clockSec}
           onClose={() => dispatch({ type: 'dismissNotification' })}
           onRemind={() => dispatch({ type: 'remindLater' })}
           onJoin={join}

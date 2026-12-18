@@ -2,10 +2,6 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
 import { SCREEN_GROUPS } from './screensIndex'
 
-/**
- * Reviewer index: every Figma frame mapped to the route/state that reproduces it.
- * Not part of the design — a convenience for checking the build against Figma.
- */
 export default function Screens() {
   return (
     <div className="min-h-screen bg-canvas px-6 py-12 font-geist text-ink max-sm:px-4 max-sm:py-8">

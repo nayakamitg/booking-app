@@ -49,7 +49,6 @@ function PriceRow({
   )
 }
 
-/** Pricing tab — not drawn in Figma; built from the call prices used across the Calls frames (₹1,500 video, ₹800 voice). */
 export function PricingPanel({ pricing, onChange }: { pricing: Pricing; onChange: (p: Pricing) => void }) {
   return (
     <div

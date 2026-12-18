@@ -17,7 +17,6 @@ type Props = {
   onJoin: (mode: 'lobby' | 'join') => void
 }
 
-/** "UPCOMING" block (Figma "Upcoming"). */
 export function UpcomingSection({ calls, menuFor, onCloseMenu, onCancelAll, ...rowProps }: Props) {
   return (
     <section aria-labelledby="calls-upcoming" className="flex flex-col gap-3">
@@ -115,7 +114,6 @@ function UpcomingRow({
 
   return (
     <div className="flex h-[86px] items-center gap-4 px-5 py-4 max-xl:h-auto max-xl:min-h-[86px] max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-3 max-sm:px-4">
-      {/* Date tile */}
       <div
         className={`flex h-[54px] shrink-0 flex-col items-center gap-[2px] rounded-[10px] py-2 ${
           today ? 'bg-ink-strong' : 'bg-[#f5f6f9]'
@@ -132,7 +130,6 @@ function UpcomingRow({
         </span>
       </div>
 
-      {/* Who */}
       <div className="flex min-w-0 flex-1 items-start gap-2">
         <ListAvatar photo={layout.photoAvatars} person={call.person} initial={call.initial} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -146,7 +143,6 @@ function UpcomingRow({
         </div>
       </div>
 
-      {/* Desktop: plain flex children of the row. Phones: their own line under the name. */}
       <div
         className={`contents max-sm:order-last max-sm:flex max-sm:basis-full max-sm:items-center max-sm:gap-2 ${
           layout.dateWidth === 54 ? 'max-sm:pl-[66px]' : 'max-sm:pl-[68px]'
@@ -168,7 +164,6 @@ type MoreProps = {
   onCancelAll: () => void
 }
 
-/** "⋯" button + red "Cancel all upcoming calls" menu (Figma C49 "Menu / More"). */
 function MoreButton({ call, open, onOpen, onClose, onCancelAll }: MoreProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
 

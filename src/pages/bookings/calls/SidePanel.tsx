@@ -7,14 +7,9 @@ type Props = {
   children: ReactNode
 }
 
-/**
- * Right-hand sheet (Figma "Panel / Fan request details"): 500px wide, full height,
- * left radius 16, shadow -8 0 32 rgba(0,0,0,.16), over a #18171d @ 22% scrim.
- */
 export function SidePanel({ onClose, labelledBy, children }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null)
 
-  // Move focus into the sheet so keyboard users land inside it.
   useEffect(() => {
     dialogRef.current?.focus({ preventScroll: true })
   }, [])

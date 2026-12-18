@@ -21,7 +21,7 @@ type Selection = { start: string; end: string; awaitingEnd: boolean } | null
 
 function monthGrid(monthISO: string) {
   const { y, m } = parseISO(monthISO)
-  const offset = (new Date(y, m, 1).getDay() + 6) % 7 // Monday first
+  const offset = (new Date(y, m, 1).getDay() + 6) % 7
   const count = new Date(y, m + 1, 0).getDate()
   const cells: (string | null)[] = [
     ...Array.from({ length: offset }, () => null),
@@ -41,7 +41,6 @@ const shiftMonth = (monthISO: string, delta: number) => {
 
 const monthOf = (iso: string) => iso.slice(0, 7)
 
-/** Figma "Modal / Add unavailable days" (560 wide, top 60) — C27. */
 export function AddUnavailableModal({
   preset,
   overrides,
@@ -83,7 +82,6 @@ export function AddUnavailableModal({
 
   return (
     <Modal open onClose={onCancel} width={560} top={36} labelledBy={titleId}>
-      {/* Header */}
       <div className="flex gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h2 id={titleId} className="font-geist text-[20px] leading-[26px] font-semibold text-ink-strong">
@@ -103,7 +101,6 @@ export function AddUnavailableModal({
         </button>
       </div>
 
-      {/* Calendar */}
       <div className="flex flex-col gap-[6px] rounded-[12px] border border-[#e6e3de] p-4 max-sm:px-2 max-sm:py-3">
         <div className="flex h-[18px] items-center">
           <button
@@ -185,7 +182,6 @@ export function AddUnavailableModal({
         )}
       </div>
 
-      {/* Summary */}
       <div className="flex items-center gap-2 rounded-[10px] bg-[#f3f2f0] px-3 py-[10px]" aria-live="polite">
         <CalendarIcon size={14} color="#353241" className="shrink-0" />
         {sel ? (
@@ -201,7 +197,6 @@ export function AddUnavailableModal({
         )}
       </div>
 
-      {/* Note */}
       <div className="flex flex-col gap-[6px]">
         <label htmlFor={noteId} className="font-geist text-[12px] leading-4 font-semibold text-ink">
           Note for yourself (optional)
@@ -216,7 +211,6 @@ export function AddUnavailableModal({
         />
       </div>
 
-      {/* Affected calls */}
       {affected.length > 0 && (
         <div
           className="animate-fade-in flex flex-col gap-[10px] rounded-[12px] bg-[#fff4e5] px-4 py-[14px]"
@@ -245,7 +239,6 @@ export function AddUnavailableModal({
         </div>
       )}
 
-      {/* Footer */}
       <div className="flex items-start justify-end gap-[10px]">
         <button
           type="button"
