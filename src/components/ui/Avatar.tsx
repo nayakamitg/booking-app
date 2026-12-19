@@ -1,4 +1,4 @@
-import { PEOPLE, type PersonKey } from '../../assets/people'
+import { PEOPLE, type PersonKey } from '@/assets/people'
 
 type PhotoProps = {
   person?: PersonKey

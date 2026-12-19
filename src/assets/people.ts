@@ -1,8 +1,8 @@
-import manImg from './img/person-man.png'
-import curlyImg from './img/person-man-curly.png'
-import asianImg from './img/person-woman-asian.png'
-import blondeImg from './img/person-woman-blonde.png'
-import laceImg from './img/person-woman-lace.png'
+import manImg from '@/assets/img/person-man.png'
+import curlyImg from '@/assets/img/person-man-curly.png'
+import asianImg from '@/assets/img/person-woman-asian.png'
+import blondeImg from '@/assets/img/person-woman-blonde.png'
+import laceImg from '@/assets/img/person-woman-lace.png'
 
 export const PEOPLE = {
   priya: { src: asianImg, bg: '#fde6ce' },

@@ -61,17 +61,24 @@ Any design state can also be opened directly with a `?state=` parameter; `/scree
 
 ```
 src/
+  app/            router.tsx: every route in one place
+  config/         paths.ts: route constants (no hard-coded URLs)
   components/
-    auth/        AuthShell (blurred backdrop), AuthCard, step card parts
-    dashboard/   Sidebar, DashboardLayout, FloatingBookingLink
-    ui/          Button, TextField, Modal, Avatar
-  pages/
-    auth/        3a–3e and password recovery
-    onboarding/  3f profile + crop modal, 3g website preview (+ scaled creator site)
-    bookings/    calls/ and availability/
-    Screens.tsx  reviewer index
-  lib/authFlow.ts   session store shared by the login steps, plus the demo rules
+    ui/           Button, TextField, CheckBox, Modal, Avatar
+    layout/       DashboardLayout, Sidebar, FloatingBookingLink
+  hooks/          useDismiss, useMediaQuery
+  features/       one folder per product area
+    auth/         pages, components, authFlow (step state), session (logged-in user)
+    onboarding/   pages, components, data
+    calls/        pages, components, store, data, utils, types.ts, constants.ts
+    availability/ pages, components, data, utils, types.ts
+    landing/
+    screens/      reviewer index (not routed at the moment)
+  assets/
 ```
+
+Conventions: pages are route entry points, `data/` holds mock data and screen states, `store/` holds
+state logic, `utils/` holds pure functions. Import across folders with `@/`, within a folder with `./`.
 
 ## Notes on fidelity
 
