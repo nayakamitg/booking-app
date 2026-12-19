@@ -1,99 +1,182 @@
-# Creators.app: login & booking flows
+<div align="center">
 
-A frontend implementation of the **login** and **booking** flows from the
-assignment's Figma file, built to match the design as closely as possible.
-Every Figma frame (45 in all) is reproduced as a real, interactive state.
+# Creators.app
 
-- **Stack:** React 19, TypeScript, Vite, Tailwind CSS v4, React Router 7, Phosphor Icons
-- **Fonts:** Geist, Inter and Manrope, the same families used in Figma (self-hosted via Fontsource)
-- **Screen index:** open **`/screens`** to see every Figma frame (with its node id) linked to
-  the live state that reproduces it
+**Login and booking flows for a creator platform, built from Figma**
 
-## Run locally
+### 🔗 [Live demo](https://booking-app-delta-lime.vercel.app/)
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-7-CA4245?logo=reactrouter&logoColor=white)
+
+[Screens](#-screens) · [Features](#-features) · [Quick start](#-quick-start) · [Try the demo](#-try-the-demo) · [Structure](#-project-structure) · [Deploy](#-deploy)
+
+</div>
+
+---
+
+## 📸 Screens
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/sign-in.jpg" alt="Sign in screen" /></td>
+    <td width="50%"><img src="docs/screenshots/website.jpg" alt="Website preview and customize screen" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Sign in / Sign up</b></td>
+    <td align="center"><b>Your website: live preview</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/bookings.jpg" alt="Bookings dashboard" /></td>
+    <td><img src="docs/screenshots/availability.jpg" alt="Availability editor" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Bookings dashboard</b></td>
+    <td align="center"><b>Availability &amp; pricing</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/call-alert.jpg" alt="Upcoming call notification" /></td>
+    <td><img src="docs/screenshots/call-lobby.jpg" alt="Call lobby overlay" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Call notification</b></td>
+    <td align="center"><b>Call lobby</b></td>
+  </tr>
+</table>
+
+## ✨ Features
+
+| Area | What you can do |
+| --- | --- |
+| 🔐 **Login** | Email or mobile sign in, password, OTP, password recovery screens |
+| 👤 **Onboarding** | Profile details, photo upload and crop, username suggestions |
+| 🎨 **Website** | Live preview of the creator site with colour and font choices |
+| 📞 **Calls** | Accept or decline requests, undo, view details, cancel all upcoming calls |
+| 🔔 **Live call** | Notification on dashboard pages, lobby, waiting room, in-call timer |
+| 🗓️ **Availability** | Weekly hours, copy to other days, unavailable days, unsaved-changes guard |
+| 📱 **Responsive** | Phone, tablet and desktop layouts |
+
+## 🧭 User flow
+
+```mermaid
+flowchart LR
+    A([Landing]) --> B[Sign in]
+    B -->|new email| C[Create password]
+    B -->|mobile number| D[Verify OTP]
+    B -->|existing email| E[Enter password]
+    C --> F[Profile + photo]
+    D --> F
+    F --> G[Your website]
+    G --> H[[Bookings]]
+    H <--> I[[Availability]]
+```
+
+### Live call
+
+```mermaid
+flowchart LR
+    A[Call scheduled] --> B[Notification] --> C[Lobby<br/>camera and mic check] --> D[Waiting room] --> E[In call] --> F([Ended])
+```
+
+## 🚀 Quick start
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # type-check + production build into dist/
-npm run lint       # ESLint
-npm run format     # Prettier
+npm run dev
 ```
 
-The Figma frames are 1440 px wide, and at 1280 px and above the app matches them as drawn. Every
-screen is also responsive down to phones (tested at 375, 768, 1024 and 1440 px):
+Open **http://localhost:5173**
 
-- Below 1280 px, two-column pages (calls, availability, website preview) stack into one column.
-- Below 1024 px, the dashboard sidebar becomes a slide-in menu opened from a top bar.
-- On phones, modals fit the screen, the copy-hours popover opens as a bottom sheet, and the
-  website preview scales down to the available width.
-
-## Routes
-
-| Route | Figma |
+| Command | Purpose |
 | --- | --- |
-| `/` | Landing page (lo-fi) |
-| `/signin` | 3a Sign in or sign up (email ⇄ mobile number) |
-| `/signin/password` | 3b Existing account |
-| `/signin/create-password` | 3c New account |
-| `/signin/verify` | 3e OTP verification |
-| `/signin/reset-password`, `/signin/check-inbox` | 3b Password recovery |
-| `/onboarding/profile` | 3f Profile completion, photo upload and crop |
-| `/onboarding/website` | 3g Your website (live preview and customize) |
-| `/bookings` | Calls: requests, upcoming calls, details panel, decline, join states, notifications |
-| `/bookings/availability` | Availability and pricing editor: hours, copy, unavailable days, save, unsaved-changes guards |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Run Prettier |
 
+## 🎮 Try the demo
 
-Any design state can also be opened directly with a `?state=` parameter; `/screens` lists them all.
+There is **no backend**. All data is mock data.
 
-## Demo rules (there is no backend)
+**Fastest way in:** sign up with any new email → create a password → complete the profile → **Go to bookings**.
 
-- `aanya@example.com` is the existing account and leads to the password step. Any other valid
-  email creates a new account.
-- Existing account: any password with 8 or more characters logs in. A shorter one shows
-  "Incorrect password".
-- A new password needs 8+ characters with a letter, a number and a symbol.
-- Phone sign-in accepts any 10-digit number. The OTP `000000` is rejected; any other 6 digits verify.
-- The username `aanya` is taken, so suggestions appear. A photo must be a PNG or JPG under 5 MB.
-- Bookings use the design's mock data. Accepting, declining and editing availability change it
-  locally.
+| Input | Rule |
+| --- | --- |
+| Email | `aanya@example.com` is the existing account; any other valid email is new |
+| New password | 8+ characters with a letter, a number and a symbol |
+| Mobile | Any 10-digit number |
+| OTP | Any 6 digits except `000000` |
+| Username | `aanya` is taken, so suggestions appear |
+| Photo | PNG or JPG under 5 MB |
 
-## Project structure
+The demo call starts **2 minutes** after you open the dashboard. Refresh the page to run it again.
+
+> [!NOTE]
+> **Known limitations**
+> - Signing in with the existing account's password does not save a session yet, so it returns to the sign-in page. Use the sign-up path above.
+> - The other side of a call is simulated; a real call needs a server and WebRTC.
+
+## 🗺️ Routes
+
+| Route | Page | Login needed |
+| --- | --- | :---: |
+| `/` | Landing page | |
+| `/signin` | Sign in or sign up | |
+| `/signin/password` | Existing account password | |
+| `/signin/create-password` | New account password | |
+| `/signin/verify` | OTP verification | |
+| `/signin/reset-password` · `/signin/check-inbox` | Password recovery | |
+| `/onboarding/profile` | Profile and photo | |
+| `/onboarding/website` | Website preview | |
+| `/bookings` | Calls dashboard | ✅ |
+| `/bookings/availability` | Availability and pricing | ✅ |
+
+Add `?state=` to open a specific design state, for example `/bookings?state=details` or
+`/signin?state=error`. The full list is in [`screensIndex.ts`](src/features/screens/screensIndex.ts).
+
+## 📁 Project structure
 
 ```
 src/
-  app/            router.tsx: every route in one place
-  config/         paths.ts: route constants (no hard-coded URLs)
-  components/
-    ui/           Button, TextField, CheckBox, Modal, Avatar
-    layout/       DashboardLayout, Sidebar, FloatingBookingLink
-  hooks/          useDismiss, useMediaQuery
-  features/       one folder per product area
-    auth/         pages, components, authFlow (step state), session (logged-in user)
-    onboarding/   pages, components, data
-    calls/        pages, components, store, data, utils, types.ts, constants.ts
-    availability/ pages, components, data, utils, types.ts
-    landing/
-    screens/      reviewer index (not routed at the moment)
-  assets/
+├── app/            router.tsx: every route in one place
+├── config/         paths.ts: route constants
+├── components/
+│   ├── ui/         Button, TextField, CheckBox, Modal, Avatar
+│   └── layout/     DashboardLayout, Sidebar, FloatingBookingLink
+├── hooks/          shared hooks
+├── features/       one folder per product area
+│   ├── auth/           pages, components, login state
+│   ├── onboarding/     pages, components, data
+│   ├── calls/          pages, components, store, data, utils
+│   ├── availability/   pages, components, data, utils
+│   ├── landing/
+│   └── screens/        design-state index (not routed)
+└── assets/
 ```
 
-Conventions: pages are route entry points, `data/` holds mock data and screen states, `store/` holds
-state logic, `utils/` holds pure functions. Import across folders with `@/`, within a folder with `./`.
+| Folder | Holds |
+| --- | --- |
+| `pages/` | Route entry points |
+| `components/` | UI pieces |
+| `store/` | State logic |
+| `data/` | Mock data and screen states |
+| `utils/` | Pure functions |
 
-## Notes on fidelity
+Imports across folders use `@/`; imports inside a folder use `./`.
 
-- Sizes, spacing, radii, colours, shadows and typography come from values taken out of the
-  Figma file, not from eyeballing screenshots.
-- The icons are Phosphor Regular, the library used in the design. Brand logos are the SVGs
-  exported from Figma.
-- The 3g preview builds the creator site at its native 1440 px width and scales it by 0.5493,
-  the same factor as the Figma mock. Picking a colour or font updates the preview.
-- Where the Figma frames disagree with each other, each deep link matches its own frame and the
-  live flow uses one consistent version. Examples: card offsets between login states, the
-  "Availability" vs "Availability & pricing" header, and the older sidebar (no DM Automation /
-  Learn & Earn) that C25, C26, C26b, C40 and C40b were drawn with.
+## 🎯 Design fidelity
 
-## Deploy
+- Sizes, spacing, radii, colours, shadows and type come from values in the Figma file.
+- Fonts match Figma (Geist, Inter, Manrope), self-hosted through Fontsource.
+- Icons are Phosphor, the library used in the design. Brand logos are exported from Figma.
+- The website preview renders at 1440 px and scales by 0.5493, the same as the Figma mock.
+- Where Figma frames disagree, each `?state=` link follows its own frame.
 
-This is a static single-page app. `vercel.json` rewrites every path to `index.html`, so deep
-links work on Vercel: import the repository, keep the Vite preset, and deploy.
+## ☁️ Deploy
+
+A static single-page app. [`vercel.json`](vercel.json) rewrites every path to `index.html`, so
+deep links work: import the repository, keep the **Vite** preset and deploy.
